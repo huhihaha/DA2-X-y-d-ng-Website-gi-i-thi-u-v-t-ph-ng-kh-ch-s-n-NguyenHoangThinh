@@ -1,9 +1,14 @@
+const staticSite=location.hostname.endsWith('.github.io')
 async function startHotel(app){
+ if(staticSite && app==='admin'){
+  location.replace('./')
+  return
+ }
  const preview=location.protocol==='file:' ||
    (['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&/^55\d\d$/.test(location.port))
  if(!preview){
   const script=document.createElement('script')
-  script.src='/'+app+'.js'
+  script.src=(staticSite?'./':'/')+app+'.js'
   document.head.append(script)
   return
  }
