@@ -95,7 +95,13 @@ function bind(form, fn) {
     fn(Object.fromEntries(new FormData(form)));
   };
 }
-bind($("#signin"), (x) => run("login", x));
+if (staticSite) {
+  $("#signin p").textContent = "Đăng nhập cần máy chủ khách sạn. GitHub Pages không kết nối cơ sở dữ liệu trên máy của bạn.";
+  $("#signin").onsubmit = e => e.preventDefault();
+  for (const field of document.querySelectorAll("#signin input, #signin button")) field.disabled = true;
+} else {
+  bind($("#signin"), (x) => run("login", x));
+}
 $("#logout").onclick = () => run("logout");
 $("#refresh").onclick = () => run("admin");
 function go(key, value = "") {
@@ -279,7 +285,7 @@ function list(rows) {
       }),
   );
 }
-run("admin", {}, true);
+if (!staticSite) run("admin", {}, true);
 
 function counter(){
  const tomorrow=new Date(Date.parse(data.today)+86400000).toISOString().slice(0,10)

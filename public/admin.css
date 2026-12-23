@@ -69,7 +69,7 @@ small {
 .photo {
   background:
     linear-gradient(#071c3880, transparent 40%, #071c38e8),
-    url(/0.jpg) center/cover;
+    url(0.jpg) center/cover;
   color: white;
   display: flex;
   flex-direction: column;

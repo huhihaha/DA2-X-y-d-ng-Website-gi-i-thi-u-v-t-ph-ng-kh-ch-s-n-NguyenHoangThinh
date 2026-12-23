@@ -34,6 +34,10 @@ function openBox(html,wide=false){
 $('#close').onclick=()=>modal.close()
 modal.onclose=()=>{content.innerHTML=''}
 async function api(path,data){
+ if(staticSite){
+  if(path==='rooms')return catalogRooms()
+  throw Error('GitHub Pages không kết nối cơ sở dữ liệu. Vui lòng mở website trên máy chủ khách sạn.')
+ }
  const res=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
  const result=await res.json().catch(()=>null)
  if(!result||typeof result!=='object')throw Error('Máy chủ không trả về dữ liệu hợp lệ. Hãy mở http://127.0.0.1:3000 sau khi chạy node server.mjs.')
@@ -41,6 +45,12 @@ async function api(path,data){
  return result
 }
 function submit(form,fn){
+ if(staticSite){
+  form.insertAdjacentHTML('afterbegin','<small>Trang tĩnh chưa kết nối máy chủ. Không nhập thông tin cá nhân. Biểu mẫu này không gửi dữ liệu.</small>')
+  form.onsubmit=e=>e.preventDefault()
+  form.querySelector('button').disabled=true
+  return
+ }
  form.onsubmit=async e=>{
   e.preventDefault()
   const btn=form.querySelector('button')
@@ -57,19 +67,6 @@ const day=86400000
 a.value=a.min=iso(Date.now()+7*3600000)
 const stay=()=>({arrive:a.value,depart:b.value,guests:+g.value})
 let rooms=[],mode='featured',request=0
-const sampleRooms=[
- ['Deluxe King',1250000,2],
- ['Premier Suite',2250000,3],
- ['Garden Villa',3200000,4],
- ['Superior Double',950000,2],
- ['Family Suite',2650000,4]
-].map(([title,price,capacity],id)=>({id,title,price,capacity,left:1}))
-const demoBookings=[]
-if(staticSite){
- $('a[href="/admin.html"]').remove()
- $('#lookup').innerHTML='<i>'+icon('order')+'</i> Đơn mẫu'
- $('#search').insertAdjacentHTML('afterend','<p style="text-align:center;font-size:14px">Bản trình diễn · Giá tham khảo, đặt phòng mô phỏng và không thu tiền.</p>')
-}
 function update(){
  if(!a.value)a.value=a.min
  b.min=iso(Date.parse(a.value)+day)
@@ -108,11 +105,11 @@ async function loadRooms(){
  const token=++request
  const cards=$('#cards')
  try{
-  const data=staticSite?sampleRooms:await api('rooms',stay())
+  const data=await api('rooms',stay())
   if(token!==request)return
   rooms=data
   const list=mode==='featured'?rooms.slice(0,3):mode==='all'?rooms:rooms.filter(r=>r.left&&r.capacity>=+g.value)
-  $('#heading').textContent=mode==='search'?(staticSite?'Phòng phù hợp':'Phòng trống'):mode==='all'?'Tất cả hạng phòng':'Phòng & Suite'
+  $('#heading').textContent=mode==='search'?'Phòng trống':mode==='all'?'Tất cả hạng phòng':'Phòng & Suite'
   $('#more').href=mode==='all'?'#home':'#phong-nghi'
   $('#more').innerHTML=mode==='all'?'<i>'+icon('left')+'</i> Trang chủ':'Xem tất cả phòng <i>'+icon('arrow')+'</i>'
   cards.innerHTML=list.map(r=>`<button class="card" onclick="detail(${r.id})"><img src="${details[r.id].photos[0][0]}.jpg" alt="${r.title}"><span class="info"><span class="title">${r.title}</span><span class="spec">${spec(r)}</span><span class="row"><span class="price">${r.left?money(r.price)+' / đêm':'Hết phòng'}</span>${icon('arrow')}</span></span></button>`).join('')||'<p>Không có phòng phù hợp. Vui lòng đổi ngày hoặc số khách.</p>'
@@ -175,22 +172,11 @@ function detail(id){
  <small>Ảnh minh họa theo hạng phòng</small></div>
  <div><div class="tag">HoangThinh Hotel</div><h2>${r.title}</h2><b>${spec(r)}</b><p>${description}</p><p>Wi-Fi miễn phí · Điều hòa · Minibar · Bữa sáng · Hồ bơi</p><div class="price">${money(r.price)} / đêm</div><p>${fmt(a.value)} – ${fmt(b.value)} · ${g.value} khách</p><button class="primary" id="reserve">${available?'Đặt phòng ngay':r.left?'Vượt sức chứa · Đổi số khách':'Hết phòng · Đổi ngày'}</button></div></div>`,true)
  gallery(photos,r.title)
- if(staticSite&&available)$('#reserve').textContent='Đặt phòng thử'
  $('#reserve').onclick=()=>{
   if(!available){modal.close();$('#search').scrollIntoView({block:'center'});return}
   const dates=stay(),nights=(Date.parse(b.value)-Date.parse(a.value))/day
-  if(staticSite){
-   if(!$('#search').checkValidity()){modal.close();$('#search').reportValidity();return}
-   const summaryText=`<h3>${r.title}</h3><p>${fmt(dates.arrive)} – ${fmt(dates.depart)} · ${nights} đêm · ${g.value} khách</p><p class="price">Tổng dự kiến · ${money(r.price*nights)}</p>`
-   openBox(`<h2>Đặt phòng mô phỏng</h2>${summaryText}<p>Đơn mẫu chỉ hiển thị đến khi tải lại trang. Khách sạn không nhận đơn và không thu tiền.</p><button class="primary" id="demoConfirm">Tạo đơn mẫu</button>`)
-   $('#demoConfirm').onclick=()=>{
-    demoBookings.unshift(summaryText)
-    openBox('<h2>Đã tạo đơn mẫu</h2>'+summaryText+'<p>Bạn có thể xem lại trong mục Đơn mẫu đến khi tải lại trang.</p>')
-   }
-   return
-  }
   openBox(`<div class="tag">Đặt phòng</div><h2>${r.title}</h2>${fmt(a.value)} – ${fmt(b.value)} · ${nights} đêm · ${g.value} khách<p class="price">Tổng cộng · ${money(r.price*nights)}</p>
-  <form><label>Chọn phòng · còn ${r.left} phòng trống<select name="unit" required>${r.available.map(u=>'<option>'+u+'</option>').join('')}</select></label>
+  <form><label>Chọn phòng · ${staticSite?'danh sách tham khảo':'còn '+r.left+' phòng trống'}<select name="unit" required>${r.available.map(u=>'<option>'+u+'</option>').join('')}</select></label>
   ${guestFields()}
   <label>Yêu cầu đặc biệt (tùy chọn)<textarea name="note" maxlength="500"></textarea></label>
   ${paymentFields(r.price*nights)}<button class="primary">Gửi yêu cầu đặt phòng</button></form>`)
@@ -206,10 +192,6 @@ function summary(o){
  return `<b>${o.code} · ${o.unit||""} · ${o.status}</b>${paymentInfo(o)}<p>${rooms[o.id].title} · ${fmt(o.arrive)} – ${fmt(o.depart)} · ${o.guests} khách · ${money(o.total)}<br>${escapeText(o.name)} · ${o.phone} · ${escapeText(o.email)}<br>${escapeText(o.note)}</p>`
 }
 $('#lookup').onclick=()=>{
- if(staticSite){
-  openBox('<h2>Đơn mẫu</h2>'+(demoBookings.join('<hr>')||'<p>Chưa có đơn mẫu. Chọn một hạng phòng rồi bấm “Đặt phòng thử”.</p>'))
-  return
- }
  openBox(`<h2>Tra cứu đặt phòng</h2><form><label>Mã đặt phòng<input name="code" required></label>${phoneField}<button class="primary">Tra cứu</button></form>`)
  submit($('#content form'),async x=>{
   const row=await api('lookup',{...x,code:x.code.trim().toUpperCase()})

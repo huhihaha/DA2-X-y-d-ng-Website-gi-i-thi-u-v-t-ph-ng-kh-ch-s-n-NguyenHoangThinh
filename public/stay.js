@@ -1,8 +1,9 @@
 const staticSite=location.hostname.endsWith('.github.io')
 async function startHotel(app){
- if(staticSite && app==='admin'){
-  location.replace('./')
-  return
+ if(staticSite){
+  for(const link of document.querySelectorAll('a[href="/"]'))link.href='./'
+  const login=document.querySelector('a[href="/admin.html"]')
+  if(login)login.href='./admin.html'
  }
  const preview=location.protocol==='file:' ||
    (['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&/^55\d\d$/.test(location.port))
@@ -49,4 +50,17 @@ function paymentInfo(o){
  ${o.method==='QR'?`<div style="width:min(100%,290px);aspect-ratio:1;overflow:hidden;margin:12px auto"><img src="/payment.png" alt="VietQR VietinBank" style="display:block;width:165.6%;max-width:none;transform:translate(-19.8%,-21.4%)"></div>
  <b>VietinBank · NGUYEN HOANG THINH</b><br>STK 103882784983<br>Nhập số tiền <b>${money(o.deposit)}</b> và nội dung <b>${o.code}</b>.<p>Nếu đã chuyển khoản, vui lòng chờ đối soát và không chuyển lại.</p>`:'<p>Nộp tiền mặt tại quầy lễ tân và cung cấp mã đơn '+o.code+'.</p>'}
  Còn lại khi trả phòng · ${money(o.total-o.deposit)}</div>`
+}
+
+function catalogRooms(){
+ return [
+  ['Deluxe King',1250000,5,2],
+  ['Premier Suite',2250000,3,3],
+  ['Garden Villa',3200000,2,4],
+  ['Superior Double',950000,6,2],
+  ['Family Suite',2650000,3,4]
+ ].map(([title,price,stock,capacity],id)=>({
+  id,title,price,capacity,left:stock,
+  available:Array.from({length:stock},(_,i)=>'P'+(id+2)+String(i+1).padStart(2,'0'))
+ }))
 }
