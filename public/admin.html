@@ -1,22 +1,75 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script>
-  if (location.protocol === 'file:' ||
-      (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && /^55\d\d$/.test(location.port))) {
-    location.replace('http://127.0.0.1:3000/admin')
-  }
-</script>
-<title>HoangThinh Hotel · Quản trị</title><link rel="stylesheet" href="/admin.css"><script defer src="/stay.js"></script><script defer src="/admin.js"></script></head>
-<body><main id="login">
-<section class="photo"><a href="/" class="brand">HoangThinh <small>H O T E L</small></a><div><span>★ ★ ★ ★ ★</span><h1>HoangThinh Hotel</h1>Đà Nẵng, Việt Nam</div></section>
-<form id="signin"><small>Hệ thống quản lý khách sạn</small><h1>Đăng nhập</h1>
-<p>Dành cho nhân viên HoangThinh Hotel</p>
-<label>Tên đăng nhập<input name="username" autocomplete="username" required placeholder="Nhập tên đăng nhập"></label>
-<label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu"></label>
-<button>Đăng nhập &nbsp; →</button><a href="/">← &nbsp; Về trang khách sạn</a></form></main>
-<main id="dashboard" hidden><aside><a href="/" class="brand">HoangThinh <small>H O T E L</small></a>
-<nav><button data-tab="home">Tổng quan</button><button data-tab="counter">Đặt tại quầy</button><button data-tab="customers">Khách hàng</button><button data-tab="invoices">Hóa đơn</button><button data-tab="orders">Đơn đặt phòng</button><button data-tab="rooms">Quản lý phòng</button><button data-tab="staff">Nhân viên</button></nav>
-<div id="account"></div><button data-tab="password">Đổi mật khẩu</button><button id="logout">Đăng xuất</button></aside>
-<section id="workspace"><header><div><small id="date"></small><h1></h1></div><button id="refresh">↻ &nbsp; Làm mới</button></header><div id="view"></div></section></main>
-<div id="message" role="alert" hidden></div></body></html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
 
+    <title>HoangThinh Hotel · Quản trị</title>
+    <link rel="stylesheet" href="admin.css" />
+    <script defer src="stay.js" data-app="admin"></script>
+  </head>
+  <body>
+    <main id="login">
+      <section class="photo">
+        <a href="/" class="brand">HoangThinh <small>H O T E L</small></a>
+        <div>
+          <span>★ ★ ★ ★ ★</span>
+          <h1>HoangThinh Hotel</h1>
+          Đà Nẵng, Việt Nam
+        </div>
+      </section>
+      <form id="signin">
+        <small>Hệ thống quản lý khách sạn</small>
+        <h1>Đăng nhập</h1>
+        <p>Dành cho nhân viên HoangThinh Hotel</p>
+        <label
+          >Tên đăng nhập<input
+            name="username"
+            autocomplete="username"
+            required
+            placeholder="Nhập tên đăng nhập"
+        /></label>
+        <label
+          >Mật khẩu<input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Nhập mật khẩu"
+        /></label>
+        <button>Đăng nhập &nbsp; →</button
+        ><a href="/">← &nbsp; Về trang khách sạn</a>
+      </form>
+    </main>
+    <main id="dashboard" hidden>
+      <aside>
+        <a href="/" class="brand">HoangThinh <small>H O T E L</small></a>
+        <nav>
+          <button data-tab="home">Tổng quan</button
+          ><button data-tab="counter">Đặt tại quầy</button
+          ><button data-tab="customers">Khách hàng</button
+          ><button data-tab="invoices">Hóa đơn</button
+          ><button data-tab="orders">Đơn đặt phòng</button
+          ><button data-tab="rooms">Quản lý phòng</button
+          ><button data-tab="staff">Nhân viên</button>
+        </nav>
+        <div class="account-panel">
+          <div id="account"></div>
+          <button data-tab="password">Đổi mật khẩu</button>
+          <button id="logout">Đăng xuất</button>
+        </div>
+      </aside>
+      <section id="workspace">
+        <header>
+          <div>
+            <small id="date"></small>
+            <h1></h1>
+          </div>
+          <button id="refresh">↻ &nbsp; Làm mới</button>
+        </header>
+        <div id="view"></div>
+      </section>
+    </main>
+    <div id="message" role="alert" hidden></div>
+  </body>
+</html>

@@ -1,3 +1,28 @@
+async function startHotel(app){
+ const preview=location.protocol==='file:' ||
+   (['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&/^55\d\d$/.test(location.port))
+ if(!preview){
+  const script=document.createElement('script')
+  script.src='/'+app+'.js'
+  document.head.append(script)
+  return
+ }
+ const host='http://127.0.0.1:3000'
+ document.body.innerHTML='<section style="margin:12vh auto;padding:28px;max-width:520px;background:white;border-radius:12px"><h2>HoangThinh Hotel</h2><p id="connection">Đang kiểm tra máy chủ…</p><button id="retry" class="primary" style="display:none">Thử lại</button></section>'
+ try{
+  const res=await fetch(host+'/health',{signal:AbortSignal.timeout(3000)})
+  if(res.ok&&await res.text()==='HoangThinh Hotel'){
+   location.replace(host+(app==='admin'?'/admin':'/')+location.hash)
+   return
+  }
+ }catch{}
+ document.querySelector('#connection').textContent='Chưa kết nối được máy chủ. Nhấp đúp Mo-HoangThinh.cmd trong thư mục dự án, giữ cửa sổ đó mở rồi bấm Thử lại.'
+ const retry=document.querySelector('#retry')
+ retry.style.display='block'
+ retry.onclick=()=>startHotel(app)
+}
+startHotel(document.currentScript.dataset.app)
+
 function guestFields(){
  return `<label>Họ và tên<input required name="name" autocomplete="name" minlength="2" maxlength="90"></label>
  <label>Số điện thoại<input required name="phone" type="tel" autocomplete="tel" pattern="0[0-9]{9}" placeholder="10 chữ số, bắt đầu bằng 0"></label>

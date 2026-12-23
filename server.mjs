@@ -104,10 +104,15 @@ function api(path,x,req,res){
  return {...auth,customers:db.prepare('SELECT * FROM customers').all(),today:today(),rooms:rooms(),orders:db.prepare('SELECT * FROM bookings ORDER BY rowid DESC').all()}
 }
 const port=Number(process.env.PORT||3000)
-createServer(async(req,res)=>{
+export const server=createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
  try{
   const path=req.url.split('?')[0]
+  if(req.method==='GET'&&path==='/health'){
+   res.setHeader('Access-Control-Allow-Origin','*')
+   res.setHeader('Content-Type','text/plain')
+   return res.end('HoangThinh Hotel')
+  }
   if(req.method==='POST'){
    check(req.headers['content-type']==='application/json')
    let body=''
@@ -116,9 +121,10 @@ createServer(async(req,res)=>{
    res.setHeader('Content-Type','application/json')
    return res.end(JSON.stringify(api(path,JSON.parse(body),req,res)))
   }
-  const file=path==='/'?'index.html':['/admin','/admin/'].includes(path)?'admin.html':path.slice(1)
-  if(!/^(payment\.png|stay\.js|index\.html|admin\.(html|js|css)|style\.css|app\.js|[0-9]\.jpg)$/.test(file)){res.writeHead(404);return res.end()}
+  const file=path==='/'?'index.html':['/admin','/admin/'].includes(path)?'admin.html':path==='/admin/stay.js'?'stay.js':path==='/admin/admin.css'?'admin.css':path.slice(1)
+  if(!/^(payment\.png|stay\.js|index\.html|admin\.(html|js|css)|style\.css|app\.js|[0-9]{1,2}\.jpg)$/.test(file)){res.writeHead(404);return res.end()}
   res.setHeader('Content-Type',({html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',png:'image/png',jpg:'image/jpeg'})[file.split('.')[1]])
   res.end(readFileSync('public/'+file))
  }catch(e){res.statusCode=e.status||400;res.end(JSON.stringify({error:e.constructor===Error&&!e.code?e.message:'Không xử lý được yêu cầu.'}))}
 }).listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port+' | Mật khẩu quản lý trong data/admin.txt'))
+

@@ -69,13 +69,28 @@ function update(){
 for(const input of [a,b,g])input.onchange=update
 for(const input of [a,b])input.onclick=()=>input.showPicker?.()
 const details=[
- [6,36,'1 giường King','Tông gỗ trầm, giường cỡ lớn và ánh đèn dịu nhẹ tạo một góc nghỉ ngơi riêng tư cho hai người.'],
- [7,65,'King và sofa giường','Không gian mở với khu tiếp khách riêng, bồn tắm và cửa kính lớn đón ánh sáng tự nhiên.'],
- [3,90,'2 giường đôi','Biệt thự hướng vườn với hai phòng ngủ và hiên riêng, phù hợp cho kỳ nghỉ gia đình.'],
- [5,30,'1 giường đôi','Căn phòng ấm cúng với ban công, góc làm việc và ghế đọc sách cạnh cửa sổ.'],
- [4,72,'2 giường đôi','Phòng rộng dành cho gia đình, có khu vực sinh hoạt chung và bàn ăn nhỏ.']
+ // Deluxe King
+ {area:36,bed:"1 giường King",
+  photos:[[6,"Toàn cảnh phòng"],[22,"Đèn treo đầu giường"],[14,"Giường King và gối tựa"]],
+  description:"Tông gỗ trầm, giường cỡ lớn và ánh đèn dịu nhẹ tạo một góc nghỉ ngơi riêng tư cho hai người. Sau một ngày dạo biển, bạn có thể ngâm mình trong bồn tắm rồi nghỉ ngơi trên giường King. Rèm cản sáng và đèn đọc sách hai bên giường giúp mỗi người giữ nhịp sinh hoạt riêng."},
+ // Premier Suite
+ {area:65,bed:"King và sofa giường",
+  photos:[[7,"Toàn cảnh phòng"],[20,"Khu tiếp khách bên cửa kính"],[12,"Giường ngủ và vách tắm kính"]],
+  description:"Không gian mở với khu tiếp khách riêng, bồn tắm và cửa kính lớn đón ánh sáng tự nhiên. Sofa cạnh cửa sổ là nơi dùng trà ban ngày và có thể chuyển thành chỗ ngủ cho vị khách thứ ba. Khu tắm có bồn ngâm và bàn rửa mặt rộng."},
+ // Garden Villa
+ {area:90,bed:"2 giường đôi",
+  photos:[[3,"Toàn cảnh phòng"],[25,"Bàn làm việc bên cửa kính"],[16,"Góc nhìn ra sân vườn"]],
+  description:"Biệt thự hướng vườn với hai phòng ngủ và hiên riêng, phù hợp cho kỳ nghỉ gia đình. Hai phòng ngủ cùng mở ra khu sinh hoạt chung. Cửa kính trượt nối phòng khách với khoảng hiên có ghế thư giãn, nơi cả nhà có thể ngồi ăn sáng giữa vườn cây."},
+ // Superior Double
+ {area:30,bed:"1 giường đôi",
+  photos:[[5,"Toàn cảnh phòng"],[28,"Cửa ban công đón nắng"],[10,"Khăn gấp hình thiên nga"]],
+  description:"Căn phòng ấm cúng với ban công, góc làm việc và ghế đọc sách cạnh cửa sổ. Ánh nắng buổi sáng tràn qua cửa ban công sát giường. Bàn nhỏ cạnh cửa sổ thuận tiện cho khách đi công tác, còn phòng tắm riêng có vách kính và vòi sen."},
+ // Family Suite
+ {area:72,bed:"2 giường đôi",
+  photos:[[4,"Toàn cảnh phòng"],[18,"Sofa tiếp khách"],[13,"Giường ngủ và gương đầu giường"]],
+  description:"Phòng rộng dành cho gia đình, có khu vực sinh hoạt chung và bàn ăn nhỏ. Sofa và bàn ăn được bố trí tách khỏi khu ngủ để gia đình có thể quây quần mà vẫn có chỗ nghỉ riêng. Hai bồn rửa mặt giúp cả nhà chuẩn bị nhanh hơn vào buổi sáng."}
 ]
-function spec(r){return details[r.id][1]+' m² · '+r.capacity+' khách · '+details[r.id][2]}
+function spec(r){return details[r.id].area+' m² · '+r.capacity+' khách · '+details[r.id].bed}
 async function loadRooms(){
  const token=++request
  const cards=$('#cards')
@@ -84,18 +99,69 @@ async function loadRooms(){
   if(token!==request)return
   rooms=data
   const list=mode==='featured'?rooms.slice(0,3):mode==='all'?rooms:rooms.filter(r=>r.left&&r.capacity>=+g.value)
-  $('#heading').textContent=mode==='search'?'Phòng trống':'Phòng & Suite'
-  $('#more').innerHTML=(mode==='all'?'Thu gọn':'Xem tất cả phòng')+' <i>'+icon('arrow')+'</i>'
-  cards.innerHTML=list.map(r=>`<button class="card" onclick="detail(${r.id})"><img src="${details[r.id][0]}.jpg" alt="${r.title}"><span class="info"><span class="title">${r.title}</span><span class="spec">${spec(r)}</span><span class="row"><span class="price">${r.left?money(r.price)+' / đêm':'Hết phòng'}</span>${icon('arrow')}</span></span></button>`).join('')||'<p>Không có phòng phù hợp. Vui lòng đổi ngày hoặc số khách.</p>'
+  $('#heading').textContent=mode==='search'?'Phòng trống':mode==='all'?'Tất cả hạng phòng':'Phòng & Suite'
+  $('#more').href=mode==='all'?'#home':'#phong-nghi'
+  $('#more').innerHTML=mode==='all'?'<i>'+icon('left')+'</i> Trang chủ':'Xem tất cả phòng <i>'+icon('arrow')+'</i>'
+  cards.innerHTML=list.map(r=>`<button class="card" onclick="detail(${r.id})"><img src="${details[r.id].photos[0][0]}.jpg" alt="${r.title}"><span class="info"><span class="title">${r.title}</span><span class="spec">${spec(r)}</span><span class="row"><span class="price">${r.left?money(r.price)+' / đêm':'Hết phòng'}</span>${icon('arrow')}</span></span></button>`).join('')||'<p>Không có phòng phù hợp. Vui lòng đổi ngày hoặc số khách.</p>'
  }catch(err){if(token===request)cards.textContent=err.message}
 }
-update()
+const homeTitle=document.title
+function navigate(){
+ const catalog=location.hash==='#phong-nghi'
+ const changed=document.body.classList.contains('catalog')!==catalog
+ document.body.classList.toggle('catalog',catalog)
+ document.title=catalog?'Phòng nghỉ | HoangThinh Hotel':homeTitle
+ $('h1').textContent=catalog?'Phòng & Suite':'HoangThinh Hotel'
+ if(catalog){
+  $('#scene').src='7.jpg'
+  $('#scene').alt='Không gian Premier Suite'
+ }else if(changed)showSlide(slide)
+ document.querySelectorAll('nav a').forEach(link=>link.classList.toggle('active',link.hash===(location.hash||'#home')))
+ if(modal.open)modal.close()
+ mode=catalog?'all':'featured'
+ update()
+ if(catalog||!location.hash)window.scrollTo(0,0)
+ else if(changed)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+}
+window.addEventListener('hashchange',navigate)
+navigate()
 $('#search').onsubmit=async e=>{e.preventDefault();mode='search';await loadRooms();$('#rooms').scrollIntoView({behavior:'smooth'})}
-$('#more').onclick=()=>{mode=mode==='all'?'featured':'all';loadRooms()}
+$('#more').onclick=e=>{
+ if(location.hash==='#phong-nghi'&&mode==='search'){e.preventDefault();navigate()}
+}
+function gallery(photos,title){
+ let current=0
+ const buttons=[...content.querySelectorAll('.thumbs button')]
+ function select(i){
+  current=(i+photos.length)%photos.length
+  const [id,label]=photos[current]
+  $('#photo').src=id+'.jpg'
+  $('#photo').alt=title+' · '+label
+  $('#caption').textContent=(current+1)+' / '+photos.length+' · '+label
+  buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===current)))
+ }
+ buttons.forEach((btn,i)=>btn.onclick=()=>select(i))
+ $('#backPhoto').onclick=()=>select(current-1)
+ $('#nextPhoto').onclick=()=>select(current+1)
+ content.onkeydown=e=>{
+  if(!$('#photo'))return
+  if(e.key==='ArrowLeft')select(current-1)
+  if(e.key==='ArrowRight')select(current+1)
+ }
+ select(0)
+}
 function detail(id){
- const r=rooms[id],d=details[id]
+ const r=rooms[id],{photos,description}=details[id]
  const available=r.left&&r.capacity>=+g.value
- openBox(`<img class="hero" src="${d[0]}.jpg" alt="${r.title}"><h2>${r.title}</h2><b>${spec(r)}</b><p>${d[3]}</p><p>Wi-Fi miễn phí · Điều hòa · Minibar · Bữa sáng · Hồ bơi</p><div class="price">${money(r.price)} / đêm</div><p>${fmt(a.value)} – ${fmt(b.value)} · ${g.value} khách</p><button class="primary" id="reserve">${available?'Đặt phòng ngay':r.left?'Vượt sức chứa · Đổi số khách':'Hết phòng · Đổi ngày'}</button>`)
+ openBox(`<div class="roomDetail"><div><div class="gallery">
+ <img id="photo" alt="">
+ <button id="backPhoto" aria-label="Ảnh phòng trước">${icon('left')}</button>
+ <button id="nextPhoto" aria-label="Ảnh phòng tiếp theo">${icon('right')}</button>
+ <span id="caption" aria-live="polite"></span></div>
+ <div class="thumbs">${photos.map(([n,label])=>`<button><img src="${n}.jpg" alt="${label}"></button>`).join('')}</div>
+ <small>Ảnh minh họa theo hạng phòng</small></div>
+ <div><div class="tag">HoangThinh Hotel</div><h2>${r.title}</h2><b>${spec(r)}</b><p>${description}</p><p>Wi-Fi miễn phí · Điều hòa · Minibar · Bữa sáng · Hồ bơi</p><div class="price">${money(r.price)} / đêm</div><p>${fmt(a.value)} – ${fmt(b.value)} · ${g.value} khách</p><button class="primary" id="reserve">${available?'Đặt phòng ngay':r.left?'Vượt sức chứa · Đổi số khách':'Hết phòng · Đổi ngày'}</button></div></div>`,true)
+ gallery(photos,r.title)
  $('#reserve').onclick=()=>{
   if(!available){modal.close();$('#search').scrollIntoView({block:'center'});return}
   const dates=stay(),nights=(Date.parse(b.value)-Date.parse(a.value))/day

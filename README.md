@@ -1,5 +1,7 @@
 # HoangThinh Hotel
 
+Trên Windows, nhấp đúp **Mo-HoangThinh.cmd** ở thư mục gốc. Giữ cửa sổ máy chủ mở trong khi sử dụng. Mở lại tệp sau khi khởi động lại máy. Nếu máy chủ đã chạy, tệp sẽ mở lại trang chủ. Trang nhân viên nằm tại http://127.0.0.1:3000/admin.
+
 Dùng Node.js 24. Mở PowerShell trong thư mục dự án và chạy `node server.mjs`, sau đó truy cập http://127.0.0.1:3000. Dừng máy chủ bằng Ctrl+C. Không cần cài thêm thư viện. Trang cần máy chủ để truy vấn phòng và lưu đơn.
 
 - Khách chọn ngày, số người, tìm phòng và gửi yêu cầu cho một phòng mỗi lần. Lưu mã để tra cứu cùng số điện thoại.
@@ -31,3 +33,15 @@ Dùng Node.js 24. Mở PowerShell trong thư mục dự án và chạy `node ser
 - Nhân viên kiểm tra tiền thực nhận rồi chọn Thu cọc và xác nhận. Khi trả phòng, thu phần còn lại theo kỳ đã đặt. Hóa đơn nội bộ có thể in ở mục Hóa đơn. Không tự động đối soát ngân hàng, chuyển tiền hoặc hoàn cọc.
 - Hồ sơ khách hàng nhóm theo CCCD gốc. Chỉnh sửa hồ sơ không thay đổi thông tin gốc dùng để tra cứu đơn hoặc in hóa đơn. Đơn cũ chưa có CCCD được hiển thị riêng.
 - Dữ liệu cá nhân trong SQLite và bản sao lưu chưa mã hóa. Dùng dữ liệu giả cho đồ án và giới hạn quyền truy cập thư mục data.
+
+## Ảnh minh họa chi tiết phòng
+- [22.jpg](https://images.unsplash.com/photo-1540932239986-30128078f3c5)
+- [14.jpg](https://images.unsplash.com/photo-1507652313519-d4e9174996dd)
+- [20.jpg](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0)
+- [12.jpg](https://images.unsplash.com/photo-1620626011761-996317b8d101)
+- [25.jpg](https://images.unsplash.com/photo-1618221195710-dd6b41faaea6)
+- [16.jpg](https://images.unsplash.com/photo-1584132967334-10e028bd69f7)
+- [28.jpg](https://images.unsplash.com/photo-1584132915807-fd1f5fbc078f)
+- [10.jpg](https://images.unsplash.com/photo-1584622650111-993a426fbf0a)
+- [18.jpg](https://images.unsplash.com/photo-1595576508898-0ad5c879a061)
+- [13.jpg](https://images.unsplash.com/photo-1564540583246-934409427776)

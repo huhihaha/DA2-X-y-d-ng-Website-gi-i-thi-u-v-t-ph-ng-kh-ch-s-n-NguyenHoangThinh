@@ -2,16 +2,10 @@
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <script>
-      if (location.protocol === 'file:' ||
-          (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && /^55\d\d$/.test(location.port))) {
-        location.replace('http://127.0.0.1:3000/' + location.hash)
-      }
-    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>HoangThinh Hotel | Nghỉ dưỡng tại Đà Nẵng</title>
     <link rel="stylesheet" href="style.css" />
-    <script defer src="/stay.js"></script><script defer src="app.js"></script>
+    <script defer src="stay.js" data-app="app"></script>
   </head>
   <body>
     <section id="home">
@@ -34,7 +28,7 @@
           >
           <nav>
             <a class="active" href="#home">Trang chủ</a
-            ><a href="#about">Giới thiệu</a><a href="#rooms">Phòng nghỉ</a
+            ><a href="#about">Giới thiệu</a><a href="#phong-nghi">Phòng nghỉ</a
             ><a href="#services">Dịch vụ</a><a href="#contact">Liên hệ</a>
           </nav>
           <button class="outline" id="lookup">
@@ -86,9 +80,9 @@
             <div class="tag">Lưu trú</div>
             <h2 id="heading">Phòng & Suite</h2>
           </div>
-          <button class="link" id="more">
+          <a class="link" id="more" href="#phong-nghi">
             Xem tất cả phòng <i data-icon="arrow"></i>
-          </button>
+          </a>
         </div>
         <div id="cards" aria-live="polite"></div>
       </section>
@@ -103,8 +97,8 @@
             đầu ngày mới với bữa sáng tại sân hiên, rồi dành buổi chiều thư giãn
             bên hồ bơi.
           </p>
-          <p>Nhận phòng từ 14:00 · Trả phòng trước 12:00</p>
-          <a class="link" href="#rooms"
+          <p>Nhận phòng từ 06:00 · Trả phòng trước 22:00</p>
+          <a class="link" href="#phong-nghi"
             >Khám phá phòng nghỉ <i data-icon="arrow"></i
           ></a>
         </article>
@@ -133,8 +127,15 @@
           72 Võ Nguyên Giáp, Đà Nẵng
         </div>
         <div>
-          Liên hệ lễ tân<br /><a href="tel:+842360000000">0236 000 0000</a> ·
-          <a href="mailto:hotel@example.com">hotel@example.com</a>
+          Liên hệ lễ tân<br />
+          <a href="tel:0962952156">0962952156</a> ·
+          <a href="mailto:nhtthinh@gmail.com">nhtthinh@gmail.com</a><br />
+          <a
+            href="https://www.facebook.com/nguyen.thinh.615759"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Facebook · Nguyễn Hoàng Thịnh</a
+          >
         </div>
         <a class="outline" href="/admin.html">Đăng nhập nhân viên</a>
       </div>
@@ -146,4 +147,3 @@
     </dialog>
   </body>
 </html>
-

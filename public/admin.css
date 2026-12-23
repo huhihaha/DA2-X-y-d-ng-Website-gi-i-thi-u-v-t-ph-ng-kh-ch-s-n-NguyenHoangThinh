@@ -129,12 +129,21 @@ select {
   min-height: 100dvh;
 }
 aside {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 235px;
+  height: 100dvh;
   background: var(--ink);
   color: white;
   padding: 30px 20px;
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+aside nav {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 aside .brand {
   margin: 0 auto 40px;
@@ -151,13 +160,18 @@ aside .active {
   background: #28435f;
   color: #ffda98;
 }
-#account {
+.account-panel {
   margin-top: auto;
+  flex: none;
+  border-top: 1px solid #ffffff30;
+}
+#account {
   padding: 22px 16px 12px;
   overflow-wrap: anywhere;
   color: #f1cf93;
 }
 #workspace {
+  grid-column: 2;
   padding: 4vw;
   min-width: 0;
 }
@@ -272,6 +286,11 @@ form.record {
   max-width: 92%;
   box-shadow: 0 4px 24px #0002;
 }
+@media (min-width: 821px) and (max-height: 690px) {
+  aside { padding: 12px 20px; }
+  aside .brand { margin-bottom: 10px; }
+  aside button, #account { padding-block: 8px; }
+}
 @media (max-width: 820px) {
   #login,
   #dashboard {
@@ -286,6 +305,9 @@ form.record {
     display: none;
   }
   aside {
+    position: static;
+    width: auto;
+    height: auto;
     display: block;
     padding: 15px;
   }
@@ -299,14 +321,31 @@ form.record {
     padding: 9px;
     font-size: 14px;
   }
+  .account-panel {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto auto;
+    align-items: center;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--ink);
+  }
   #account {
-    display: inline-block;
-    padding: 9px;
+    padding: 0 6px;
     font-size: 13px;
   }
   #workspace {
-    padding: 20px 4%;
+    padding: 20px 4% calc(100px + env(safe-area-inset-bottom));
   }
+  #message { bottom: calc(90px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 540px) {
+  .account-panel { grid-template-columns: auto 1fr; }
+  #account { grid-column: 1 / -1; }
+  .account-panel button { justify-self: start; padding: 8px 6px; }
+}
+@media (max-width: 820px) {
   h1 {
     font-size: 30px;
   }
